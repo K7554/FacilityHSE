@@ -1,0 +1,18 @@
+Cartella dati dell'applicazione HSE Facility Manager.
+
+Quando colleghi la cartella (Impostazioni → Salvataggio dati → "Collega cartella database…"),
+l'app salva qui il file:
+
+    database.json
+
+contenente l'intero dataset (sedi, rischi, infortuni, manutenzioni, formazione,
+adempimenti di legge, preferenze). Il file è JSON leggibile e versionato:
+puoi copiarlo, archiviarlo, importarlo su un'altra postazione (Impostazioni →
+"Importa backup JSON") o integrarlo con altri sistemi.
+
+Non cancellare questa cartella se non vuoi perdere il dataset locale.
+
+Con l'avvio tramite server locale (Avvia HSE Facility Manager.bat) il dataset
+autorevole e salvato in runtime/tenants/demo/data/dataset.json e l'audit trail
+in runtime/tenants/demo/audit/; questa cartella resta utile per la modalità
+"collega cartella" (File System Access API).
