@@ -1,4 +1,4 @@
-# HSE Facility Manager
+# HSE Facility Manager - Under dev
 
 Software gestionale **HTML/JavaScript** per la gestione **Facility & HSE** (sicurezza sul lavoro, impianti, ambiente) pensato per il mercato italiano. Funziona **offline**, senza dipendenze esterne, con salvataggio dei dati in **file JSON nella sottocartella `database/`** (più localStorage come rete di sicurezza).
 
