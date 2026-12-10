@@ -1,5 +1,32 @@
 # CHANGELOG
 
+## v1.4.1 — 2026-12-10 — Avvio con dati demo già caricati
+### Aggiunto
+- **Demo precaricata al primo avvio**: all'apertura (modalità server o file/localStorage) se il dataset non è mai stato avviato, il dataset dimostrativo viene caricato automaticamente (flag one-shot `preferenze.demoAutoDone`); toast informativo. Se l'utente rimuove i dati demo da Impostazioni, non tornano più da soli (pulsante dedicato per ricaricarli).
+- Testo della sezione "Dati e dimostrazione" in Impostazioni aggiornato; versione sidebar/console → v1.4.1.
+### Verificato
+- test_v141 6/6 PASS (server: demo presente all'avvio; file:// installazione fresca: auto-load + flag; purge: riavvio senza reintro). Regressioni: test_v14 16/16, test_mobile 22/22, test_app 38/38, test_interactions 11/11, test_v11 26/26, test_v12 21/21 — 0 errori.
+
+## v1.4.0 — 2026-12-10 — Schermo intero/PWA, modali adattive, click-riga = modifica
+### Aggiunto
+- **Sempre a schermo intero**: pulsante ⛶ nella topbar con persistenza della preferenza; con preferenza attiva l'app rientra in fullscreen alla prima interazione (l'API Fullscreen richiede un gesto utente). Uscita con Esc → preferenza sciolta (rispetto della scelta). Meta PWA (mobile-web-app-capable, apple-mobile-web-app-capable, theme-color) + `manifest.webmanifest` + service worker (network-first per le statiche, API sempre in rete) + icone generate: installabile da home screen come app standalone (Android/iOS).
+- **Unità dinamiche del viewport**: `100dvh` su app e sidebar → la barra del browser mobile non copre più l'interfaccia.
+- **Modali adattive su mobile/tablet**: safe-area insets su head/foot (notch/home bar), scroll con `overscroll-behavior: contain`, footer ancorato con pulsanti a piena larghezza su schermi piccoli, toast a larghezza piena.
+- **Click sul testo di una riga = modifica**: su tutte le tabelle gestite (persone, sedi, asset, manutenzioni, rischi, DPI, formazione, certificazioni, audit, infortuni, emergenze, adempimenti, contratti, spese) cliccando direttamente sul testo della riga si apre la scheda di modifica; affordance visiva (cursore puntatore + evidenziazione hover via `:has`). Elementi interattivi (bottoni, input, select, chip) esclusi dal gestore delegato.
+- Scadenziario escluso dal click-riga per preservare la semantica doppio clic → scheda oggetto richiesta in v1.2 (righe marcate `data-no-row-edit`).
+### Verificato
+- test_v14 16/16 PASS (PWA manifest/sw/icone, pulsante fullscreen e pin, click-riga→edit su persone, scadenziario click singolo inerte + dblclick preservato, modale mobile a piena larghezza senza overflow, toast full-width); regressioni: test_mobile 22/22, test_app 38/38, test_interactions 11/11, test_v11 26/26, test_v12 21/21 — 0 errori console.
+
+## v1.3.0 — 2026-12-10 — Ottimizzazione mobile (telefono verticale/orizzontale, tablet)
+### Aggiunto
+- **Layout responsive completo**: breakpoint ≤860px (navigazione a drawer con burger, KPI 2 colonne, modali full-screen a "sheet"), ≤400px (KPI 1 colonna, topbar su più righe), regola `(pointer:coarse)` (target interattivi ≥40px).
+- **Orientamento orizzontale telefono**: regola `(max-height:520px) and (orientation:landscape)` con ritmi compatti (riduzione padding, tabelle scorrevoli) per sfruttare al meglio lo spazio.
+- **viewport-fit=cover + safe-area insets**: nessun contenuto nascosto da notch/home indicator su iOS/Android.
+- **Input da 16px su touch**: evita lo zoom automatico di iOS al focus dei campi.
+- server.py: soppressione log degli errori di connessione interrotta (WinError 10053/10054) per log puliti con client mobili che abbandonano le richieste.
+### Verificato
+- test_mobile 22/22 PASS su 5 viewport (390×844, 844×390, 360×640, 768×1024, 1024×768): nessun overflow orizzontale, drawer+burger, modali a piena larghezza; regressioni: test_app 38/38, test_interactions 11/11, test_v11 26/26, test_v12 21/21 — 0 errori console.
+
 ## v1.2.0 — 2026-12-10 — Contratti, spese, allegati, doppio clic scadenziario
 ### Aggiunto
 - Modulo **Contratti**: registro contratti fornitori (tipologia, validità, stato, importi) con filtri, ricerca, cancellazione logica, **allegati documentali** e collegamento alle spese.

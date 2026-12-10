@@ -232,6 +232,7 @@ FHSE.views.scadenziario = {
         const rowsNow = filtered();
         body.querySelectorAll(".data-table tbody tr").forEach(function (tr, i) {
           tr.title = "Doppio clic: apri la scheda dell'oggetto";
+          tr.setAttribute("data-no-row-edit", "1"); // il click singolo qui NON deve aprire l'edit (semantica doppio clic)
           tr.addEventListener("dblclick", function () { openRowScheda(rowsNow[i]); });
         });
       }
@@ -239,6 +240,7 @@ FHSE.views.scadenziario = {
         const rowsNow = ds.scadenzeManuali.filter(function (s) { return !s.archivedAt; });
         body.querySelectorAll(".data-table tbody tr").forEach(function (tr, i) {
           tr.title = "Doppio clic: apri la scheda";
+          tr.setAttribute("data-no-row-edit", "1"); // semantica doppio clic preservata
           tr.addEventListener("dblclick", function () { openManualeForm(rowsNow[i]); });
         });
       }

@@ -2,11 +2,18 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>HSE Facility Manager — Gestione Facility &amp; Sicurezza sul lavoro</title>
 <meta name="description" content="Software gestionale per Facility Management e HSE: DVR, manutenzioni, infortuni, formazione, audit e adempimenti di legge (D.Lgs. 81/2008).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1a2f'/%3E%3Cpath d='M32 10l18 7v13c0 12-7.6 20.4-18 24-10.4-3.6-18-12-18-24V17z' fill='none' stroke='%2338bdf8' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M23 32l6 6 12-12' fill='none' stroke='%2322c55e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e1a2f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HSE FM">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/styles.css?v=141">
 </head>
 <body>
 
@@ -39,7 +46,7 @@
     <nav id="nav" class="nav" role="navigation"></nav>
     <div class="sidebar-footer">
       <div id="db-status" class="db-status" title="Stato salvataggio dati">—</div>
-      <div class="sidebar-version">v1.0.0 · dati salvati in locale</div>
+      <div class="sidebar-version">v1.4.1 · dati salvati in locale</div>
     </div>
   </aside>
 
@@ -52,6 +59,7 @@
       </div>
       <div class="topbar-actions">
         <input id="global-search" class="search-input" type="search" placeholder="🔍 Ricerca globale (Invio)" title="Ricerca globale su persone, sedi, asset, rischi…" autocomplete="off">
+        <button id="btn-fullscreen" class="icon-btn" title="Schermo intero" aria-label="Schermo intero" aria-pressed="false">⛶</button>
         <button id="btn-save-now" class="btn btn-ghost" title="Forza il salvataggio su file JSON">💾 Salva</button>
         <button id="btn-backup" class="btn btn-primary" title="Esporta una copia di backup del database JSON">⬇ Backup</button>
       </div>
@@ -68,27 +76,27 @@
 <div id="toast-root" class="toast-root" aria-live="polite"></div>
 
 <!-- Moduli applicativi (ordinati per dipendenza) -->
-<script src="js/utils.js"></script>
-<script src="js/store.js"></script>
-<script src="js/components.js"></script>
-<script src="js/docs.js"></script>
-<script src="js/views/dashboard.js"></script>
-<script src="js/views/sedi.js"></script>
-<script src="js/views/manutenzioni.js"></script>
-<script src="js/views/asset.js"></script>
-<script src="js/views/scadenziario.js"></script>
-<script src="js/views/persone.js"></script>
-<script src="js/views/rischi.js"></script>
-<script src="js/views/infortuni.js"></script>
-<script src="js/views/formazione.js"></script>
-<script src="js/views/audit.js"></script>
-<script src="js/views/emergenze.js"></script>
-<script src="js/views/adempimenti.js"></script>
-<script src="js/views/report.js"></script>
-<script src="js/views/contratti.js"></script>
-<script src="js/views/spese.js"></script>
-<script src="js/views/impostazioni.js"></script>
-<script src="js/demo.js"></script>
-<script src="js/app.js"></script>
+<script src="js/utils.js?v=141"></script>
+<script src="js/store.js?v=141"></script>
+<script src="js/components.js?v=141"></script>
+<script src="js/docs.js?v=141"></script>
+<script src="js/views/dashboard.js?v=141"></script>
+<script src="js/views/sedi.js?v=141"></script>
+<script src="js/views/manutenzioni.js?v=141"></script>
+<script src="js/views/asset.js?v=141"></script>
+<script src="js/views/scadenziario.js?v=141"></script>
+<script src="js/views/persone.js?v=141"></script>
+<script src="js/views/rischi.js?v=141"></script>
+<script src="js/views/infortuni.js?v=141"></script>
+<script src="js/views/formazione.js?v=141"></script>
+<script src="js/views/audit.js?v=141"></script>
+<script src="js/views/emergenze.js?v=141"></script>
+<script src="js/views/adempimenti.js?v=141"></script>
+<script src="js/views/report.js?v=141"></script>
+<script src="js/views/contratti.js?v=141"></script>
+<script src="js/views/spese.js?v=141"></script>
+<script src="js/views/impostazioni.js?v=141"></script>
+<script src="js/demo.js?v=141"></script>
+<script src="js/app.js?v=141"></script>
 </body>
 </html>

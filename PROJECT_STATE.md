@@ -5,6 +5,22 @@
 
 ## Increment completati
 
+### v1.4.1 — Avvio con dati demo già caricati (sessione 6 — VERIFICATO)
+- Auto-load del dataset demo al primo avvio (flag one-shot `preferenze.demoAutoDone` in preferenze, persistito con il dataset); purge demo → nessun reintro automatico; pulsante Impostazioni per ricarica manuale invariato.
+- Verifica: test_v141 6/6 + regressioni complete verdi.
+
+### v1.4.0 — Schermo intero/PWA, modali adattive, click-riga=modifica (sessione 5 — VERIFICATO end-to-end)
+- Pulsante ⛶ con persistenza + rientro automatico in fullscreen alla prima interazione; meta PWA + manifest.webmanifest + sw.js (network-first) + icone 192/512 generate → installabile da home screen (Android/iOS standalone).
+- 100dvh su app/sidebar; modali con safe-area, overscroll contain, footer ancorato e pulsanti full-width su mobile; toast full-width.
+- Click sul testo riga = edit su tutte le tabelle (delegato globale in app.js, esclusioni interattive); scadenziario marcato data-no-row-edit per preservare dblclick→scheda.
+- Verifica: test_v14 16/16 + regressioni 22/22, 38/38, 11/11, 26/26, 21/21 — 0 errori console.
+
+### v1.3.0 — Ottimizzazione mobile (sessione 4 — VERIFICATO end-to-end)
+- Layout responsive completo: breakpoint ≤860px (drawer+burger, KPI 2 col, modali sheet full-screen), ≤400px (KPI 1 col, topbar wrap), `(pointer:coarse)` target ≥40px, `(max-height:520px) and (orientation:landscape)` ritmi compatti.
+- viewport-fit=cover + safe-area insets; input 16px anti-zoom iOS; tabelle con scroll interno su telefono.
+- server.py: soppressione errori di connessione interrotta (WinError 10053/10054) nei log.
+- Verifica: test_mobile 22/22 su 5 viewport + regressioni 38/38, 11/11, 26/26, 21/21 — 0 errori console.
+
 ### v1.0.0 — MVP gestionale (sessione 1)
 - Shell HTML/CSS/JS puro, offline, router a hash, 11 moduli (dashboard, sedi, manutenzioni, DVR, infortuni/near-miss, formazione, audit, emergenze, adempimenti, report, impostazioni).
 - Persistenza localStorage + File System Access API (cartella `database/`) + backup JSON.

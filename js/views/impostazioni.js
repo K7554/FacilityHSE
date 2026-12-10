@@ -128,7 +128,7 @@ FHSE.views.impostazioni = {
       const wrap = root.querySelector("#data-card");
       wrap.innerHTML =
         '<div class="card"><div class="card-head"><h3>🧪 Dati e dimostrazione</h3></div>' +
-        '<p style="font-size:13px;line-height:1.6;margin:0 0 14px">I dati dimostrativi sono <strong>taggati e separabili</strong> da quelli reali: vengono caricati con il flag interno <code>_demo</code> e removibili in qualsiasi momento senza toccare i dati aziendali reali (cap. 00 del manuale). Il dataset demo include campus 22.000 m², 8 edifici, 200 dipendenti e le attività meccanica/attrezzeria/stampa 3D/SMT/collaudo ottico/WDM.</p>' +
+        '<p style="font-size:13px;line-height:1.6;margin:0 0 14px">Al primo avvio il dataset dimostrativo è <strong>già caricato automaticamente</strong>: è <strong>taggato e separabile</strong> dai dati reali (flag interno <code>_demo</code>, rimovibile in qualsiasi momento senza toccare i dati aziendali — cap. 00 del manuale). Il dataset demo include campus 22.000 m², 8 edifici, 200 dipendenti e le attività meccanica/attrezzeria/stampa 3D/SMT/collaudo ottico/WDM. Il pulsante in basso ricarica un set demo fresco anche dopo una rimozione.</p>' +
         '<div class="toolbar" style="margin:0">' +
           '<button class="btn" id="btn-demo">🧪 Carica dati dimostrativi</button>' +
           '<button class="btn" id="btn-purge-demo">🧹 Rimuovi dati demo (' + store.countDemo() + ')</button>' +

@@ -55,6 +55,7 @@ MIME = {
     ".bat": "text/plain; charset=utf-8",
     ".svg": "image/svg+xml",
     ".png": "image/png",
+    ".webmanifest": "application/manifest+json; charset=utf-8",
     ".ico": "image/x-icon",
 }
 
@@ -370,12 +371,26 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, target.read_bytes(), ctype)
 
 
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        # Intruzioni/abbandoni di connessione da client (navigazione via,
+        # fetch annullati, tap che chiudono la pagina):rumore atteso, non un bug.
+        exc = sys.exc_info()[1]
+        if isinstance(exc, (ConnectionAbortedError, ConnectionResetError, BrokenPipeError, OSError)) and getattr(exc, "winerror", None) in (10053, 10054, None) and not isinstance(exc, (BrokenPipeError,)):
+            return
+        if isinstance(exc, (ConnectionAbortedError, ConnectionResetError, BrokenPipeError)):
+            return
+        BaseHTTPRequestHandler.handle_error(self, request, client_address)
+
+
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", "8791"))
     host = os.environ.get("HSE_HOST", "127.0.0.1")
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     AUDIT_DIR.mkdir(parents=True, exist_ok=True)
-    srv = ThreadingHTTPServer((host, port), Handler)
+    srv = Server((host, port), Handler)
     srv.daemon_threads = True
     print("HSE Facility Manager server su http://%s:%d  (tenant: %s)" % (host, port, TENANT))
     print("Dati: %s" % DATA_FILE)

@@ -211,8 +211,26 @@ FHSE.app = (function () {
     }
   }
 
+  /* v1.4.1: al primo avvio il dataset dimostrativo è già caricato (one-shot).
+     Il flag demoAutoDone vive in preferenze: se l'utente rimuove i dati demo
+     da Impostazioni, non tornano più da soli (riattivabili con il pulsante dedicato). */
+  function ensureDemoOnFirstRun() {
+    try {
+      const prefs = store.getData().preferenze;
+      if (prefs && !prefs.demoAutoDone) {
+        const ok = FHSE.demoData ? store.loadDemo() : null;
+        prefs.demoAutoDone = true;
+        if (ok) {
+          store.commit();
+          ui.toast("Dati dimostrativi già caricati — rimovibili da Impostazioni", "ok", 3500);
+        }
+      }
+    } catch (e) { console.warn("Auto-caricamento demo non eseguito:", e); }
+  }
+
   function boot() {
     store.init().then(function () {
+      ensureDemoOnFirstRun();
       buildNav();
       document.getElementById("app").classList.remove("hidden");
       document.getElementById("app").setAttribute("aria-hidden", "false");
@@ -245,6 +263,34 @@ FHSE.app = (function () {
       document.getElementById("btn-menu").addEventListener("click", function () {
         document.body.classList.toggle("sidebar-open");
       });
+
+      /* ⛶ Schermo intero (v1.4): toggle manuale + persistenza. Con preferenza
+         attiva, l'app rientra in fullscreen alla prima interazione utente
+         (l'API Fullscreen richiede un gesto: click/keydown lo soddisfano).
+         Se l'utente esce con Esc, la preferenza viene sciolta (rispetto della scelta). */
+      const fsBtn = document.getElementById("btn-fullscreen");
+      if (fsBtn) initFullscreen(fsBtn);
+
+      /* Click sul testo di una riga di tabella = funzione di modifica della riga (v1.4).
+         Esclusioni: target interattivi (bottoni, input, select, link, chip) e tabelle
+         con semantica doppio-clic (scadenziario: righe marcate data-no-row-edit). */
+      document.addEventListener("click", function (e) {
+        const t = e.target;
+        if (!t || !t.closest) return;
+        if (t.closest("button, input, select, textarea, a, label, .chip, [data-no-row-edit]")) return;
+        const td = t.closest("td");
+        if (!td) return;
+        const tr = td.closest("tr");
+        if (!tr || !tr.closest("table.data-table")) return;
+        if (tr.hasAttribute("data-no-row-edit")) return;
+        const btn = tr.querySelector("[data-edit]");
+        if (btn) btn.click();
+      });
+
+      /* PWA: registrazione service worker (solo su http/https; su file:// non c'è) */
+      if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      }
       // chiudi menu mobile cliccando fuori
       document.addEventListener("click", function (e) {
         if (!document.body.classList.contains("sidebar-open")) return;
@@ -272,12 +318,72 @@ FHSE.app = (function () {
         }
       });
 
-      console.log("%cHSE Facility Manager v1.0.0 — pronto. Dati in: " + store.getStorageMode(), "color:#2563eb;font-weight:bold");
+      console.log("%cHSE Facility Manager v1.4.1 — pronto. Dati in: " + store.getStorageMode(), "color:#2563eb;font-weight:bold");
     }).catch(function (e) {
       console.error("Boot fallito", e);
       document.getElementById("boot").innerHTML =
         '<div class="boot-title">Errore avvio</div><div class="boot-sub">' + U.esc(String(e && e.message ? e.message : e)) + "</div>";
     });
+  }
+
+  /* ---------- Schermo intero (v1.4) ---------- */
+  const FS_KEY = "fhse_fs_pinned";
+  function fsActive() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+  }
+  function fsEnter() {
+    const el = document.documentElement;
+    const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (!fn) return false;
+    try {
+      const p = fn.call(el);
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) { /* il browser può rifiutare: resta la modalità finestra */ }
+    return true;
+  }
+  function fsExit() {
+    const fn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+    if (!fn) return;
+    try {
+      const p = fn.call(document);
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+  function initFullscreen(btn) {
+    function sync() {
+      const on = fsActive() || localStorage.getItem(FS_KEY) === "1";
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.title = on ? "Esci da schermo intero" : "Schermo intero";
+    }
+    btn.addEventListener("click", function () {
+      if (fsActive()) {
+        localStorage.removeItem(FS_KEY);
+        fsExit();
+      } else {
+        localStorage.setItem(FS_KEY, "1");
+        if (!fsEnter()) ui.toast("Schermo intero non supportato da questo browser", "warn");
+      }
+      sync();
+    });
+    function onFsChange() {
+      // Uscita involontaria/voluta da parte dell'utente (Esc): sciogli il pin.
+      if (!fsActive() && localStorage.getItem(FS_KEY) === "1") localStorage.removeItem(FS_KEY);
+      sync();
+    }
+    document.addEventListener("fullscreenchange", onFsChange);
+    document.addEventListener("webkitfullscreenchange", onFsChange);
+    // Ripristino automatico se la preferenza è attiva: prima interazione = gesto valido.
+    if (localStorage.getItem(FS_KEY) === "1" && !fsActive()) {
+      const arm = function () {
+        document.removeEventListener("pointerdown", arm, true);
+        document.removeEventListener("keydown", arm, true);
+        if (!fsActive()) fsEnter();
+      };
+      document.addEventListener("pointerdown", arm, true);
+      document.addEventListener("keydown", arm, true);
+    }
+    sync();
   }
 
   if (document.readyState === "loading") {

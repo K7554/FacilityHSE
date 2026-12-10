@@ -73,14 +73,14 @@ body {
 .boot-sub { color: var(--sidebar-muted); font-size: 13px; }
 
 /* ---------- Layout ---------- */
-.app { display: flex; min-height: 100vh; }
+.app { display: flex; min-height: 100vh; min-height: 100dvh; }
 
 .sidebar {
   width: 252px; flex-shrink: 0;
   background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--sidebar-bg-2) 100%);
   color: var(--sidebar-fg);
   display: flex; flex-direction: column;
-  position: sticky; top: 0; height: 100vh;
+  position: sticky; top: 0; height: 100vh; height: 100dvh;
   z-index: 40;
 }
 .brand { display: flex; gap: 10px; align-items: center; padding: 18px 16px 14px; }
@@ -437,4 +437,104 @@ table.cal-grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
   .grid-4, .grid-3, .grid-2, .grid-2-1 { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
   .view { padding: 14px; }
+}
+
+/* ============================================================
+   Mobile & orientamenti — telefono verticale/orizzontale, tablet.
+   Obiettivi: niente overflow orizzontale del documento, target touch
+   ≥ 40px, modali a piena scheda su schermi piccoli, ritmi compact
+   in orizzontale (altezze ridotte), safe-area per notte/home bar.
+   ============================================================ */
+@media (max-width: 860px) {
+  .view { padding: 12px 10px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .topbar { padding: 8px 10px; }
+  .topbar-title h1 { font-size: 16px; }
+  .page-subtitle { display: none; }
+  /* KPI a due colonne su telefono: meno scrolling verticale */
+  .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .kpi { padding: 12px 14px; gap: 4px; }
+  .kpi .kpi-value { font-size: 22px; }
+  .kpi .kpi-label { font-size: 10.5px; letter-spacing: .4px; }
+  .card { padding: 12px 14px; }
+  .search-input { min-width: 0; flex: 1 1 150px; }
+  select.filter-select { flex: 1 1 130px; min-width: 0; }
+  .data-table { font-size: 12.5px; }
+  .data-table th, .data-table td { padding: 7px 8px; }
+  .cal-grid td { height: 46px; padding: 2px 4px; }
+  .cal-num { font-size: 11px; }
+  /* Modale = piena scheda su schermo piccolo */
+  .modal-overlay { padding: 0; }
+  .modal { max-width: none; width: 100%; height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; border-radius: 0; }
+  .form-grid { grid-template-columns: 1fr; gap: 10px; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .app-footer { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .sidebar { padding-top: env(safe-area-inset-top, 0px); }
+}
+/* Schermi molto stretti: KPI a colonna singola */
+@media (max-width: 400px) {
+  .grid-4, .grid-3 { grid-template-columns: 1fr; }
+  .kpi .kpi-value { font-size: 20px; }
+  .topbar { flex-wrap: wrap; }
+  .topbar-actions { width: 100%; justify-content: flex-end; }
+}
+/* Puntatori touch: target comodi e niente zoom iOS sul focus input */
+@media (pointer: coarse) {
+  .btn { min-height: 40px; }
+  .btn-sm { min-height: 34px; }
+  .nav-item { min-height: 44px; }
+  .chip { min-height: 36px; }
+  .btn, .chip, .nav-item { touch-action: manipulation; }
+  .search-input, select.filter-select,
+  .form-grid input, .form-grid select, .form-grid textarea { font-size: 16px; }
+}
+/* Telefono in orizzontale / schermi molto bassi: ritmi compact */
+@media (max-height: 520px) and (orientation: landscape) {
+  .topbar { padding: 6px 10px; }
+  .topbar-title h1 { font-size: 15px; }
+  .page-subtitle { display: none; }
+  .view { padding: 8px 10px; }
+  .grid { gap: 10px; }
+  .kpi { padding: 8px 12px; gap: 2px; }
+  .kpi .kpi-value { font-size: 19px; }
+  .kpi .kpi-label { font-size: 10px; }
+  .card { padding: 10px 12px; }
+  .card h3 { font-size: 13.5px; }
+  .cal-grid td { height: 34px; }
+  .toolbar { margin-bottom: 8px; gap: 6px; }
+  .modal { height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; }
+  .form-grid { gap: 8px 10px; }
+  .nav-item { padding: 8px 10px; font-size: 13px; }
+  .brand { padding: 10px 12px 8px; }
+  .sidebar-footer { padding: 8px 12px 10px; }
+}
+
+/* ============================================================
+   v1.4.0 — Schermo intero, modali adattive, click-riga = modifica
+   ============================================================ */
+/* Unità dinamiche del viewport: la barra del browser mobile non copre più l'app */
+@supports (height: 100dvh) {
+  .app { min-height: 100dvh; }
+}
+/* Pulsante schermo intero attivo */
+.icon-btn.active { color: var(--primary, #2563eb); background: rgba(37, 99, 235, .10); }
+/* Affordance: le riga con funzione di modifica mostrano puntatore e hover */
+.data-table tbody tr:has(td .btn[data-edit]) { cursor: pointer; }
+.data-table tbody tr:has(td .btn[data-edit]):hover td { background: var(--surface-2); }
+/* Modali: safe-area (notch/home bar) e scroll contenuto che non "sfonda" la pagina */
+.modal-head { padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
+.modal-foot { padding-bottom: calc(13px + env(safe-area-inset-bottom, 0px)); }
+.modal-overlay { overscroll-behavior: contain; }
+.modal-body { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+/* Su schermo piccolo il footer del modale resta ancorato in basso, pulsanti a piena larghezza */
+@media (max-width: 860px) {
+  .modal-foot { position: sticky; bottom: 0; z-index: 1; }
+  .modal-foot .btn { flex: 1 1 0; justify-content: center; }
+  .toast-root { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .toast { max-width: none; }
+}
+/* Landscape telefono: modale a piena scheda anche con footer compatto */
+@media (max-height: 520px) and (orientation: landscape) {
+  .modal-head { padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
+  .modal-foot { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
 }
